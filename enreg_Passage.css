@@ -1,0 +1,675 @@
+/* =========================================
+   nouveau_passage.css
+   Page Nouveau Passage — Pont HKB
+   ========================================= */
+
+/* --- TOPBAR BREADCRUMB --- */
+
+.topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-bottom: 20px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover { color: #2563eb; }
+
+.breadcrumb i {
+    font-size: 0.65rem;
+    color: #9ca3af;
+}
+
+.breadcrumb .cur {
+    color: #374151;
+    font-weight: 500;
+}
+
+.topbar h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+/* --- ALERTES --- */
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.alert-succes {
+    background: #dcfce7;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-erreur {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+/* --- GRILLE PRINCIPALE --- */
+
+.passage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
+    .passage-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- FORMULAIRE CARD --- */
+
+.form-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.form-card-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fafafa;
+}
+
+.form-card-header h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.form-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.req {
+    color: #ef4444;
+}
+
+.form-input {
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #111827;
+    background: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-input.mono {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.form-select {
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #111827;
+    background: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-hint {
+    font-size: 0.75rem;
+    color: #2563eb;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Champ plaque + bouton OCR */
+.input-with-btn {
+    display: flex;
+    gap: 8px;
+}
+
+.input-with-btn .form-input {
+    flex: 1;
+}
+
+.btn-ocr {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.btn-ocr:hover { background: #dbeafe; }
+.btn-ocr:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Champ date + icône */
+.input-icon {
+    position: relative;
+}
+
+.input-icon .form-input {
+    padding-right: 36px;
+}
+
+.input-icon-i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+/* Boutons radio */
+.radio-group {
+    display: flex;
+    gap: 16px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: #374151;
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    accent-color: #2563eb;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.radio-label span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Montant */
+.montant-display {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 9px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+#montantAffiche {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.montant-devise {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Footer formulaire */
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #f3f4f6;
+    background: #fafafa;
+}
+
+.btn-annuler {
+    padding: 9px 20px;
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-annuler:hover { background: #f3f4f6; }
+
+.btn-enregistrer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-enregistrer:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* --- COLONNE DROITE --- */
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* --- CAMERA CARD --- */
+
+.camera-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.camera-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fafafa;
+}
+
+.camera-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.camera-card-title i {
+    color: #6b7280;
+}
+
+.cam-badge-live {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6b7280;
+    letter-spacing: 0.05em;
+}
+
+.cam-badge-live.live {
+    color: #16a34a;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.cam-feed-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+#mainVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Ligne de scan animée */
+.scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #2563eb, transparent);
+    animation: scan 2.5s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes scan {
+    0%   { top: 0%; }
+    100% { top: 100%; }
+}
+
+/* Cadre visage détecté */
+.face-box {
+    display: none;
+    position: absolute;
+    border: 2px solid #22c55e;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(34,197,94,0.3);
+}
+
+.face-box-label {
+    position: absolute;
+    top: -22px;
+    left: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #22c55e;
+    background: rgba(0,0,0,0.6);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* Statut caméra */
+.cam-status {
+    position: absolute;
+    bottom: 44px;
+    left: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.cam-status.cs-load { background: rgba(234,179,8,0.85); color: #1c1917; }
+.cam-status.cs-live { background: rgba(22,163,74,0.85); color: #ffffff; }
+.cam-status.cs-off  { background: rgba(220,38,38,0.85); color: #ffffff; }
+
+/* Boutons caméra */
+.cam-actions {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 6px;
+}
+
+.cam-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+}
+
+.cam-btn:hover { background: rgba(255,255,255,0.25); }
+
+.cam-btn.active {
+    background: rgba(37,99,235,0.75);
+    border-color: rgba(96,165,250,0.5);
+}
+
+/* --- PHOTO CARDS --- */
+
+.photo-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.photo-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fafafa;
+}
+
+.photo-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.photo-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.badge-ai  { background: #eff6ff; color: #2563eb; }
+.badge-ocr { background: #fef3c7; color: #d97706; }
+.badge-ok  { background: #dcfce7; color: #16a34a; }
+
+.photo-card-body {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.photo-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #f3f4f6;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-frame-plate {
+    aspect-ratio: 3 / 1;
+}
+
+.photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #9ca3af;
+}
+
+.photo-placeholder i {
+    font-size: 1.8rem;
+    color: #d1d5db;
+}
+
+.photo-placeholder span {
+    font-size: 0.78rem;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Statut photo */
+.photo-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+
+.photo-status.det  { color: #2563eb; }
+.photo-status.cap  { color: #16a34a; }
+.photo-status.err  { color: #dc2626; }
+
+.status-dot-anim {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex-shrink: 0;
+    animation: pulse-st 1.5s ease-in-out infinite;
+}
+
+.photo-status.det .status-dot-anim { background: #2563eb; }
+.photo-status.cap .status-dot-anim { background: #16a34a; animation: none; }
+.photo-status.err .status-dot-anim { background: #dc2626; animation: none; }
+
+@keyframes pulse-st {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* --- PLAQUE IVOIRIENNE --- */
+
+.plate-ci {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #1e3a5f;
+    border-radius: 6px;
+    padding: 8px 14px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.plate-flag {
+    display: flex;
+    flex-direction: column;
+    width: 10px;
+    height: 28px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.plate-flag div {
+    flex: 1;
+}
+
+.plate-text {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.plate-ci-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #0d2d4d;
+    padding: 2px 5px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+/* --- TOAST --- */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #1f2937;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.ok { border-left: 4px solid #22c55e; }
+.toast.er  { border-left: 4px solid #ef4444; }

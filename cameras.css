@@ -1,0 +1,176 @@
+/* =========================================
+   cameras.css — Page Surveillance des caméras
+   ========================================= */
+
+/* --- GRILLE DES CAMÉRAS --- */
+
+.cameras-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .cameras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- CARTE CAMÉRA --- */
+
+.camera-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.camera-card:hover {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
+}
+
+/* --- EN-TÊTE DE LA CARTE --- */
+
+.camera-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fafafa;
+}
+
+.camera-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.camera-name i {
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+
+/* --- STATUT EN LIGNE --- */
+
+.camera-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.camera-status.en-ligne {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.camera-status.hors-ligne {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+    animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+.camera-status.hors-ligne .status-dot {
+    background: #dc2626;
+    animation: none;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* --- FLUX VIDÉO --- */
+
+.camera-feed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111827;
+    overflow: hidden;
+}
+
+.camera-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- OVERLAY TIMESTAMP + INFO --- */
+
+.camera-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 12px 8px;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.camera-info {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.camera-timestamp {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* --- ETAT VIDE --- */
+
+.cameras-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+}
+
+.cameras-empty i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.cameras-empty p {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* --- MESSAGE SANS SUPPORT VIDÉO --- */
+
+.camera-no-support {
+    color: #9ca3af;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 40px 20px;
+    margin: 0;
+}
